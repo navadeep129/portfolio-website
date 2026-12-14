@@ -9,3 +9,5 @@ deploy
 docker-compose*.yml
 *.zip
 .DS_Store
+.rds-password
+*.pem
