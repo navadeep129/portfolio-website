@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+.git
+.github
+*.md
+.localdb
+deploy
+docker-compose*.yml
+*.zip
+.DS_Store

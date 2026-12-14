@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= profile.name %> · Portfolio</title>
+  <meta name="description" content="<%= profile.name %>: <%= profile.roleLine %>. <%= profile.tagline %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body id="top" class="<%= page === '/' ? 'home' : 'inner' %>">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a href="/" class="brand"><span class="brand-dot" aria-hidden="true"></span>Portfolio</a>
+      <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <% if (user) { %>
+          <a href="/#about">About</a>
+          <a href="/#skills">Skills</a>
+          <a href="/#education">Education</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
+          <a href="/dashboard" class="<%= page === '/dashboard' ? 'active' : '' %>">Dashboard</a>
+          <form action="/logout" method="POST"><button class="btn btn-outline btn-sm">Log out</button></form>
+        <% } else { %>
+          <a href="/login" class="<%= page === '/login' ? 'active' : '' %>">Log in</a>
+          <a href="/register" class="btn btn-outline btn-sm <%= page === '/register' ? 'active' : '' %>">Sign up</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main>

@@ -1,0 +1,18 @@
+# Production: runs the image from Docker Hub on the EC2 server and connects to Amazon RDS.
+# Setup:  cp .env.production.example .env   (fill in the RDS endpoint and secrets)
+# Start:  docker compose -f docker-compose.prod.yml up -d
+services:
+  app:
+    image: ${DOCKERHUB_IMAGE:-DOCKERHUB_USERNAME/portfolio-website:latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+    ports:
+      - "${PORT:-80}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health | grep -q '\"ok\"'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

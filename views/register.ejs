@@ -1,0 +1,16 @@
+<%- include('header') %>
+<section class="auth container">
+  <div class="card auth-card reveal">
+    <h2>Create account</h2>
+    <p class="muted">Sign up to view the portfolio.</p>
+    <% if (error) { %><p class="alert error"><%= error %></p><% } %>
+    <form method="POST" action="/register">
+      <label>Full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Your name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@email.com"></label>
+      <label>Password<input type="password" name="password" minlength="6" required autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <button class="btn btn-primary btn-block">Sign up</button>
+    </form>
+    <p class="muted small">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</section>
+<%- include('footer') %>
